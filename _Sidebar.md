@@ -1,4 +1,4 @@
-### 🏠 [프로젝트 소개](https://github.com/codestates/im36project06/wiki)
+### 🏠 [Home](https://github.com/codestates/im36project06/wiki)
 
 ### 👬 팀
 * [팀 소개](https://github.com/codestates/im36project06/wiki/Team-Introduction)
