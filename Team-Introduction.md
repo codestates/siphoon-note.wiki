@@ -40,6 +40,8 @@
 </table>
 <br>
 
+# 멤버 소개 & Worklog
+
 ## 안가람
 * Role: Team Member
 * Position: BackEnd
@@ -68,11 +70,12 @@
 <summary> 🍕Contribution</summary>
 
 ### Common
-
+* 
 ### Client
+* 
 
 ### Deploy
-
+* 
 
 </details>
 
@@ -86,7 +89,11 @@
 
 ### Common
 * 
+### Client
+* 
 
+### Deploy
+* 
 </details>
 
 ## 전준형
@@ -96,6 +103,10 @@
 <details>
 <summary> 🍕Contribution</summary>
 
+### Common
+* 
 ### Client
-- 
-</details>
+* 
+
+### Deploy
+* </details>
