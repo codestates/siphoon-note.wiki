@@ -199,7 +199,7 @@ content-Type: application/json;charset=UTF-8
 |500|Internal Server Error|
 ***
 
-## 2. 😎USER
+## 😎USER
 ### 1. 회원가입
 **❓Request**<br>
 **POST ${API_USER_SIGNUP}** HTTP/1.1<br>
