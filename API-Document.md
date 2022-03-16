@@ -272,7 +272,7 @@ cookie: [
 |404|Not Found|
 |500|Internal Server Error|
 ***
-### 4. 로그아웃
+### 3. 로그아웃
 **❓Request**<br>
 **DELETE ${API_USER_SIGNOUT}** HTTP/1.1<br>
 content-Type: application/json
@@ -296,9 +296,9 @@ content-Type: application/json;charset=UTF-8
 |401|Unauthorized|
 |500|Internal Server Error|
 ***
-### 5. 비밀 번호 변경
+### 4. 회원 정보 수정
 **❓Request**<br>
-**PATCH ${API_UPDATE_PW}** HTTP/1.1<br>
+**PATCH ${API_USER_UPDATE}** HTTP/1.1<br>
 content-Type: application/json
 ```
 cookie: [
@@ -308,7 +308,8 @@ cookie: [
 ```
 ```jsx
 {
-  "password": String
+  "password": String,
+  "name": String
 }
 ```
 **✔Response**<br>
@@ -325,7 +326,7 @@ content-Type: application/json;charset=UTF-8
 |401|Unauthorized|
 |500|Internal Server Error|
 ***
-### 6. 회원 탈퇴
+### 5. 회원 탈퇴
 **❓Request**<br>
 **DELETE ${API_DELETE_ACCOUNT}** HTTP/1.1<br>
 content-Type: application/json
