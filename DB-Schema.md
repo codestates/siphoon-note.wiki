@@ -13,3 +13,7 @@
 ### Users
 
 ### Diaries
+
+## Database Schema
+![diary_schema drawio](https://user-images.githubusercontent.com/66699849/158810497-4f91538f-10a4-4018-920c-c3d01e49f3b4.png)
+
