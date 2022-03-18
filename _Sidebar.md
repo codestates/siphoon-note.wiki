@@ -7,7 +7,7 @@
 ### 📝  기획
 * [Requirements](https://github.com/codestates/im36project06/wiki/Requirements)
 * [DB schema](https://github.com/codestates/im36project06/wiki/DB-Schema)
-* [System Architecture](https://github.com/codestates/im36project06/wiki/System Architecture)
+* [System Architecture](https://github.com/codestates/im36project06/wiki/System-Architecture)
 * [API](https://github.com/codestates/im36project06/wiki/API-Document)
 * [Wireframe](https://github.com/codestates/im36project06/wiki/Wireframe)
 * [Prototype](https://github.com/codestates/im36project06/wiki/Prototype-(UI-Design))
