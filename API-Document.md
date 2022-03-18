@@ -1,5 +1,6 @@
 # REST_API VERSION 1.0
-📌status: 3-digit integer
+[📌API_URL.config 링크](https://github.com/codestates/im36project06/pull/1)<br>
+📌status: Number
 - [ ] TokenExpiredError의 status, message 추가
 - [ ] InvalidTokenError의 status, message 추가
 
@@ -344,4 +345,3 @@ content-Type: application/json;charset=UTF-8
   "message": String,
 }
 ```
-[📌API_URL.config 링크](https://github.com/codestates/im36project06/pull/1)
