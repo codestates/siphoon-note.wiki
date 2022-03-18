@@ -344,3 +344,4 @@ content-Type: application/json;charset=UTF-8
   "message": String,
 }
 ```
+[📌API_URL.config 링크](https://github.com/codestates/im36project06/pull/1)
