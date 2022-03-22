@@ -82,7 +82,7 @@
 ## 이종열
 * Role: Team Leader
 
-* Position: BackEnd
+* Position: FrontEnd
 * Stack: 
 <details>
 <summary> 🍕Contribution</summary>
