@@ -350,6 +350,6 @@ content-Type: application/json;charset=UTF-8
 }
 ```
 ## 💬 소셜 유저 CRUD
-1. 카카오
-2. 구글
-3. 깃헙?
+### 1. 카카오
+### 2. 구글
+### 3. 깃헙?
