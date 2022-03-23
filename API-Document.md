@@ -72,7 +72,8 @@ content-Type: application/json;charset=UTF-8
 |401|Unauthorized|
 |500|Internal Server Error|
 ***
-### 3. 일기 삭제
+### 3. 일기 수정
+### 4. 일기 삭제
 **❓Request**<br>
 **PATCH ${API_DELETE_DIARIES}** HTTP/1.1<br>
 content-type: application/json
@@ -102,7 +103,7 @@ content-Type: application/json;charset=UTF-8
 |401|Unauthorized|
 |500|Internal Server Error|
 ***
-### 4. 휴지통 확인
+### 5. 휴지통 확인
 **❓Request**<br>
 **GET ${API_GET_TRASH}**  HTTP/1.1<br>
 content-type: application/json
@@ -199,6 +200,9 @@ content-Type: application/json;charset=UTF-8
 |401|Unauthorized|
 |500|Internal Server Error|
 ***
+## 🏆Record
+### 1. 유저의 기록 조회
+### 2. *유저의 기록 업데이트
 
 ## 😎USER
 ### 1. 회원가입
@@ -345,3 +349,7 @@ content-Type: application/json;charset=UTF-8
   "message": String,
 }
 ```
+## 💬 소셜 유저 CRUD
+1. 카카오
+2. 구글
+3. 깃헙?
