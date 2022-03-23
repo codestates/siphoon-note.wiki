@@ -11,5 +11,6 @@
 * [API](https://github.com/codestates/im36project06/wiki/API-Document)
 * [Wireframe](https://github.com/codestates/im36project06/wiki/Wireframe)
 * [Prototype](https://github.com/codestates/im36project06/wiki/Prototype-(UI-Design))
+* [Flowchart](https://github.com/codestates/10bun-diary/wiki/Flow-Chart)
 
 ### 사용스택
