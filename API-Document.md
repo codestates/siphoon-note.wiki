@@ -1,4 +1,4 @@
-# [🔗Swagger로 작성중인 REST_API](https://app.swaggerhub.com/apis-docs/gomarag/Diary/2.0.0#/)
+# [🔗Swagger로 작성중인 REST_API](https://app.swaggerhub.com/apis/gomarag/Diary/1.0.0-oas3)
 
 ### REST_API endpoint
 권한 필요한 요청은 `자물쇠` 표시!
