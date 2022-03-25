@@ -9,10 +9,14 @@
 
 **Essay**
 
-- [ ]  새 글 쓰기🔒 `POST /essays/:userId`
-- [ ]  마이스페이스 로딩🔒 `GET /essays/:userId`
-- [ ]  글 수정🔒 `PUT /essays/:userId`
-- [ ]  글 삭제(휴지통) 🔒`PATCH /essays/:userId`
+- [x]  새 글 쓰기🔒 `POST /essays/:userId`
+- [x]  마이스페이스 로딩🔒 `GET /essays/:userId`
+
+---
+
+- [x]  글 전체보기 🔒 `GET /essays/:userId/:essayId`
+- [x]  글 수정🔒 `PUT /essays/:userId/:essayId`
+- [x]  글 삭제(휴지통) 🔒`PATCH /essays/:userId/:essayId`
 
 **user**
 
