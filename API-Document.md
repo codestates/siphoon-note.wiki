@@ -1,11 +1,11 @@
-# [🔗Swagger로 작성중인 REST_API](https://app.swaggerhub.com/apis/gomarag/Diary/1.0.0-oas3)
+# [🔗Swagger로 작성중인 REST_API](https://app.swaggerhub.com/apis/gomarag/Diary/1.0.2-oas3)
 
 ### REST_API endpoint
 권한 필요한 요청은 `자물쇠` 표시!
 
 **main**
 
-- [ ]  `GET /`
+- [x]  `GET /`
 
 **Essay**
 
@@ -32,14 +32,14 @@
 
 **trash**
 
-- [ ]  휴지통 전체 리스트🔒 `GET /trash/:userId`
+- [x]  휴지통 전체 리스트🔒 `GET /trash/:userId`
 - [ ]  ~~휴지통 비우기 `DELETE /trash/:userId`~~
 - [ ]  ~~휴지통 전체 복원 `PATCH /trash/:userId`~~
 
 ---
 
-- [ ]  휴지통의 개별 글 복원 🔒`PATCH /trash/:userId/:essayId`
-- [ ]  휴지통의 개별 글 삭제 🔒`DELETE /trash/:userId/:essayId`
+- [x]  휴지통의 개별 글 복원 🔒`PATCH /trash/:userId/:essayId`
+- [x]  휴지통의 개별 글 삭제 🔒`DELETE /trash/:userId/:essayId`
 
 **oauth**
 
