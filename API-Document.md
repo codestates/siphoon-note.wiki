@@ -20,15 +20,15 @@
 
 **user**
 
-- [ ]  가입 `POST /users/signup`
-- [ ]  로그인🔒 `POST /users/signin`
+- [x]  가입 `POST /users/signup`
+- [x]  로그인🔒 `POST /users/signin`
 - [ ]  로그아웃 🔒`POST /users/signout`
 
 ---
 
 - [ ]  마이페이지🔒 `GET /users/:userId`
-- [ ]  이름, 비번 수정 🔒`PATCH /users/:userId`
-- [ ]  회원탈퇴🔒 `DELETE /users/:userId`
+- [x]  이름, 비번 수정 🔒`PATCH /users/:userId`
+- [x]  회원탈퇴🔒 `DELETE /users/:userId`
 
 **trash**
 
