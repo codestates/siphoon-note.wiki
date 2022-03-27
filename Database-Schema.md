@@ -63,13 +63,13 @@ _|essay_id|개별 글의 id|int|FK|_
 |birthday|생년월일 (yyyy-mm-dd)|date|O|
 |region|사는 곳|**int(enum?)**|O|
 
-3. ProfileImage 사용자 가입 시 서비스가 임의로 제공하는 프로필 이미지
+### 3. ProfileImage 사용자 가입 시 서비스가 임의로 제공하는 프로필 이미지
 |field|속성 이름|type|null|
 |------|---|---|---|
 |id|이미지 고유 id|int|PK|
 |image_url|이미지 url|varchar(45)|X|
 
-4. Tag 사용자가 직접 작성하는 태그 리스트
+### 4. Tag 사용자가 직접 작성하는 태그 리스트
 |field|속성 이름|type|null|
 |------|---|---|---|
 |id|태그 id|int|PK|
