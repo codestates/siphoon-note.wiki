@@ -98,6 +98,4 @@ _|essay_id|개별 글의 id|int|FK|_
 5. 하나의 Inspiration은 여러 명의 User에게 속하고 User는 하나의 Inspiration을 갖는다.
 
 ## Database Schema
-![diary_schema drawio](https://user-images.githubusercontent.com/66699849/158810497-4f91538f-10a4-4018-920c-c3d01e49f3b4.png)
-
-[⚙erd 링크](https://drive.google.com/file/d/1YKUf8FT0xGmCzqDoKS22AuqgOfLXyIXi/view?usp=sharing)
+![diary_schema drawio](https://user-images.githubusercontent.com/66699849/160286287-7ccf280a-ffcf-4b20-b650-f54dcb7ee784.png)
