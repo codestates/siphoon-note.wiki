@@ -34,58 +34,62 @@
 9. ~사용자는 본인의 `구글`, `카카오`, `깃헙` 계정으로 서비스에 가입할 수 있다. 가입이 되는거랑 로그인이 되는거랑은 다르겠지~
 
 ## 각 개체와 속성
-### 0. Space 로그인 후 보이는 페이지로 유저 정보, 작성한 글 목록, 습관 기록 등을 조회할 수 있다. 
+_### 0. Space 로그인 후 보이는 페이지로 유저 정보, 작성한 글 목록, 습관 기록 등을 조회할 수 있다. _
+_|field|속성 이름|type|null|_
+_|------|---|---|---|_
+_|id|unique id|uuid|PK|_
+_|user_id|사용자의 고유 id|uuid|FK|_
+_|essay_id|개별 글의 id|int|FK|_
+
+### 1. Essay 사용자가 작성한 글과 관련된 속성의 집합
 |field|속성 이름|type|null|
 |------|---|---|---|
-|space_id|unique id|uuid|PK|
-|user_id|유저 고유 id|uuid|FK|
-|
-### 1. Essay
-사용자가 작성한 글과 관련된 속성의 집합
-|field|속성 이름|type|null|
-|------|---|---|---|
-|essay_id|기록물 고유id|int|PK|
+|id|기록물 고유id|int|PK|
 |content|기록물의 내용|varchar|X|
 |created_at|해당 기록을 작성한 시간|timestamp|X|
 |updated_at|해당 기록의 수정이 발생한 시간|timestamp|X|
 |is_deleted|삭제여부 (default:false)|boolean|X|
 
-### 2. User
-회원 가입 시 입력한 사용자의 정보
-
-❓ **소셜 로그인으로 (카카오, 구글 등)으로 가입한 유저의 정보는 db에서 어떻게 관리해야 할까요?**
-
+### 2. User 사용자 정보
 |field|속성 이름|type|null|
 |------|---|---|---|
-|user_id|유저 고유id|uuid|PK|
-|space_id|유저 본인의 개인 페이지|uuid|FK|
+|id| 고유id|uuid|PK|
+|refresh_token|액세스 토큰 유효성 판단을 위한 토큰|varchar(255)|X|
 |email|이메일|varchar(45)|X|
 |password|비밀번호|varchar(45)|X|
 |created_at|가입일자|timestamp|X|
 |updated_at|정보수정일자|timestamp|X|
-|profile_img|제공되는 프로필 이미지|**int(enum?)**|X|
 |gender|성별|**int(enum?)**|O|
 |birthday|생년월일 (yyyy-mm-dd)|date|O|
 |region|사는 곳|**int(enum?)**|O|
 
-3. ProfileImage 사용자 가입 시 서비스가 부여할 프로필 이미지 리스트
+3. ProfileImage 사용자 가입 시 서비스가 임의로 제공하는 프로필 이미지
 |field|속성 이름|type|null|
 |------|---|---|---|
-|imageId|id|int|PK|
-|imageUrl|이미지 url|varchar(45)|X|
+|id|이미지 고유 id|int|PK|
+|image_url|이미지 url|varchar(45)|X|
 
 4. Tag 사용자가 직접 작성하는 태그 리스트
-- [ ] 사용자 별로 본인의 태그 리스트는 다르다
-- [ ] 그렇다면 태그 리스트를 유저 별로 만들어서 관리해야 할까? || 태그 별로 모은 후 누가 만든 태그인지 표시하면 될까?
 |field|속성 이름|type|null|
 |------|---|---|---|
-|tagId|id|int|PK|
-|tagName|태그 이름|varchar(45)|X|
+|id|태그 id|int|PK|
+|tag_name|태그 이름|varchar(45)|X|
 
 ### 5. Record
+|field|속성 이름|type|null|
+|------|---|---|---|
+|id|습관 기록의 id|int|PK|
+|essay_total|태그 이름|varchar(45)|X|
+|current_streaks|현재 연속 작성일|int|X|
+|longest_streaks|최대 연속 작성일|int|X|
+|day_since_created|서비스 사용일|int|X|
 
 ## 개체 간 관계
-
+1. User는 하나의 Space를 갖고 Space도 한 명의 User에게 속한다.
+2. 한 명의 User는 여러 Essay를 가질 수 있고, Essay는 한 명의 User에게 속한다.
+3. 한 명의 유저는 User는 하나의 Record를 갖고 Record도 한 명의 User에게 속한다.
+4. User는 하나의 ProfileImage를 갖지만 ProfilImage는 여러 명의 User에게 속할 수 있다.
+5. User는 여러 개의 Tag를 가지며 Tag도 여러 명의 User에게 속할 수 있다.
 
 ## Database Schema
 ![diary_schema drawio](https://user-images.githubusercontent.com/66699849/158810497-4f91538f-10a4-4018-920c-c3d01e49f3b4.png)
