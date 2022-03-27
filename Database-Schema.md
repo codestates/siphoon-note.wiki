@@ -63,7 +63,7 @@ _|essay_id|개별 글의 id|int|FK|_
 |birthday|생년월일 (yyyy-mm-dd)|date|O|
 |region|사는 곳|**int(enum?)**|O|
 
-### 3. ProfileImage 사용자 가입 시 서비스가 임의로 제공하는 프로필 이미지
+### 3. Image사용자 가입 시 서비스가 임의로 제공하는 프로필 이미지
 |field|속성 이름|type|null|
 |------|---|---|---|
 |id|이미지 고유 id|int|PK|
@@ -87,16 +87,15 @@ _|essay_id|개별 글의 id|int|FK|_
 ### 6. Inspiration 서비스가 매일 제공하는 글감 키워드
 |field|속성 이름|type|null|
 |------|---|---|---|
-|id|오늘의 글감 id|int|PK|
-|inspiration|글감 키워드|varchar(45)|X|
+|id|오늘의 영감id|int|PK|
+|word|오늘의 영감|varchar(45)|X|
 
 ## 개체 간 관계
-1. User는 하나의 Space를 갖고 Space도 한 명의 User에게 속한다.
-2. 한 명의 User는 여러 Essay를 가질 수 있고, Essay는 한 명의 User에게 속한다.
-3. 한 명의 유저는 User는 하나의 Record를 갖고 Record도 한 명의 User에게 속한다.
-4. User는 하나의 ProfileImage를 갖지만 ProfilImage는 여러 명의 User에게 속할 수 있다.
-5. User는 여러 개의 Tag를 가지며 Tag도 여러 명의 User에게 속할 수 있다.
-6. 하나의 Inspiration은 여러 명의 User에게 속하고 User는 하나의 Inspiration을 갖는다.
+1. 한 명의 User는 여러 Essay를 가질 수 있고, Essay는 한 명의 User에게 속한다.
+2. 한 명의 유저는 User는 하나의 Record를 갖고 Record도 한 명의 User에게 속한다.
+3. User는 하나의 Image를 갖지만 Image는 여러 명의 User에게 속할 수 있다.
+4. User는 여러 개의 Tag를 가지며 Tag도 여러 명의 User에게 속할 수 있다.
+5. 하나의 Inspiration은 여러 명의 User에게 속하고 User는 하나의 Inspiration을 갖는다.
 
 ## Database Schema
 ![diary_schema drawio](https://user-images.githubusercontent.com/66699849/158810497-4f91538f-10a4-4018-920c-c3d01e49f3b4.png)
