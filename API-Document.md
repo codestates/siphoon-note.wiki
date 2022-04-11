@@ -1,56 +1,10 @@
-# [🔗Swagger API](https://app.swaggerhub.com/apis/gomarag/Diary/1.0.2-oas3)
+## 🚀 Siphoon-Note REST API
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/66699849/162685791-e777a35a-29c5-40ab-b23d-e69780e8dc61.png" alt="main-essay" width="700px"/>
+  <img src="https://user-images.githubusercontent.com/66699849/162686256-74a1ed82-3cb2-4a46-897d-0dec93aefc43.png" alt="user" width="700px"/>
+  <img src="https://user-images.githubusercontent.com/66699849/162686503-5c287adf-56df-4566-9e7e-b042e94e3fb7.png" alt="trash-tag" width="700px"/>
+</p>
 
-### REST_API endpoint
-권한 필요한 요청은 `자물쇠` 표시!
+## 👀 저희 서비스의 자세한 API 내용이 보고 싶다면 
+### [🔗Siphoon-Note REST API 링크](https://app.swaggerhub.com/apis-docs/gomarag/Diary/1.0.2-oas3#/)
 
-**main**
-
-- [x]  `GET /`
-
-**Essay**
-
-- [x]  새 글 쓰기🔒 `POST /essay`
-- [x]  마이스페이스(로그인 후 보이는 메인페이지) 로딩🔒 `GET /essays` || `GET /myspace` 중 좀 더 수긍할 만한 엔드포인트 고민중
-
----
-
-- [x]  개별 글의 전체 내용 보기 🔒 `GET /essay/:essayId` -> (고민 중)처음에는 `마이스페이스`에서 리스트로 출력되는 개별 일기를 잘라서 보내려고 했는데, 같은 동작이니까 처음 요청 받을 때 개별 일기도 전체 데이터를 보낼까 생각 중
-- [x]  개별 글 수정🔒 `PUT /essay/:essayId`
-- [x]  개별 글 삭제(휴지통) 🔒`PATCH /essay/:essayId`
-
-**user**
-
-- [x]  가입 `POST /signup`
-- [x]  로그인🔒 `POST /signin`
-- [x]  로그아웃 🔒`POST /signout`
-
----
-
-- [x]  마이페이지🔒 `GET /user/:userId`
-- [x]  이름, 비번 수정 🔒`PATCH /user/:userId`
-- [x]  회원탈퇴🔒 `DELETE /user/:userId`
-
-**trash**
-
-- [x]  휴지통 전체 리스트🔒 `GET /trash/:userId`
-- [ ]  ~~휴지통 비우기 `DELETE /trash/:userId`~~
-- [ ]  ~~휴지통 전체 복원 `PATCH /trash/:userId`~~
-
----
-
-- [x]  휴지통의 개별 글 복원 🔒`PATCH /trash/:essayId`
-- [x]  휴지통의 개별 글 삭제 🔒`DELETE /trash/:essayId`
-
-**oauth**
-
-- [ ]  가입 `POST /oauth/signup`
-- [ ]  로그인🔒 `POST /oauth/signin`
-- [ ]  로그아웃🔒 `POST /oauth/signout`
-
----
-
-**Q. 이 부분 고민할 것!**
-
-- [ ]  ~~마이페이지 `GET /oauth/:userId`~~
-- [ ]  ~~이름, 비번 수정 `PATCH /oauth/:userId`~~
-- [ ]  ~~회원탈퇴 `DELETE /oauth/:userId`~~
