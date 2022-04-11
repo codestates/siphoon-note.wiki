@@ -1,7 +1,6 @@
 ## 📋 Siphoon-Note의 데이터베이스 스키마
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/66699849/162680978-d21a474f-f898-4ad6-81f0-c6b065359dfe.png" />
-</p>
+![siphoon-erd](https://user-images.githubusercontent.com/66699849/162750501-65994dc1-2c4a-479a-86c6-cf224887ec98.png)
+
 
 ## 💬 데이터베이스 관점에서 정리한 서비스 요구사항
 
