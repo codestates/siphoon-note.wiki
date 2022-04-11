@@ -1,5 +1,10 @@
 
 ## 프로젝트 소개📜
+![10분노트](https://user-images.githubusercontent.com/86139013/162714765-73de6de2-da64-4202-a572-51430eac1273.gif)
+
+
+
+
 _🌞(가람)<br>_
 _*프로젝트 소개 부분에 [22-03-22-화](https://github.com/codestates/10bun-diary/discussions/68)에서 구체적으로 논의된 서비스 내용이 반영되어야 할 것!<br>_
 _*README는 위키의 프로젝트 소개보다 간결하고 읽기 쉬운 내용이 들어갔으면 좋을 것 같음<br>_
