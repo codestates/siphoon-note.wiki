@@ -1,3 +1,8 @@
+## 📋 Siphoon-Note의 데이터베이스 스키마
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/66699849/162680978-d21a474f-f898-4ad6-81f0-c6b065359dfe.png" />
+</p>
+
 ## 💬 데이터베이스 관점에서 정리한 서비스 요구사항
 
 <details>
@@ -42,168 +47,9 @@
 9. ~사용자는 본인의 `구글`, `카카오`, `깃헙` 계정으로 서비스에 가입할 수 있다. 가입이 되는거랑 로그인이 되는거랑은 다르겠지~
 </details>
 
-<details>
-<summary>각 개체와 속성</summary>
-
-### 1. Essay 사용자가 작성한 글과 관련된 속성의 집합
-|field|속성 이름|type|null|
-|------|---|---|---|
-|id|기록물 고유id|int|PK|
-|content|기록물의 내용|varchar|X|
-|created_at|해당 기록을 작성한 시간|timestamp|X|
-|updated_at|해당 기록의 수정이 발생한 시간|timestamp|X|
-|is_deleted|삭제여부 (default:false)|boolean|X|
-
-
-### 2. User 사용자 정보
-|field|속성 이름|type|null|
-|------|---|---|---|
-|id| 고유id|uuid|PK|
-|refresh_token|액세스 토큰 유효성 판단을 위한 토큰|varchar(255)|X|
-|email|이메일|varchar(45)|X|
-|password|비밀번호|varchar(45)|X|
-|created_at|가입일자|timestamp|X|
-|updated_at|정보수정일자|timestamp|X|
-|gender|성별|**int(enum?)**|O|
-|birthday|생년월일 (yyyy-mm-dd)|date|O|
-|region|사는 곳|**int(enum?)**|O|
-
-### 3. Image사용자 가입 시 서비스가 임의로 제공하는 프로필 이미지
-|field|속성 이름|type|null|
-|------|---|---|---|
-|id|이미지 고유 id|int|PK|
-|image_url|이미지 url|varchar(45)|X|
-
-### 4. Tag 사용자가 직접 작성하는 태그 리스트
-|field|속성 이름|type|null|
-|------|---|---|---|
-|id|태그 id|int|PK|
-|tag_name|태그 이름|varchar(45)|X|
-
-### 5. Record
-|field|속성 이름|type|null|
-|------|---|---|---|
-|id|습관 기록의 id|int|PK|
-|essay_total|태그 이름|varchar(45)|X|
-|current_streaks|현재 연속 작성일|int|X|
-|longest_streaks|최대 연속 작성일|int|X|
-|day_since_created|서비스 사용일|int|X|
-
-### 6. Inspiration 서비스가 매일 제공하는 글감 키워드
-|field|속성 이름|type|null|
-|------|---|---|---|
-|id|오늘의 영감id|int|PK|
-|word|오늘의 영감|varchar(45)|X|
-</details>
-
-## 개체 간 관계
+## 🎗 개체 간 관계
 1. 한 명의 User는 여러 Essay를 가질 수 있고, Essay는 한 명의 User에게 속한다.
 2. 한 명의 유저는 User는 하나의 Record를 갖고 Record도 한 명의 User에게 속한다.
-3. User는 하나의 Image를 갖지만 Image는 여러 명의 User에게 속할 수 있다.
-4. User는 여러 개의 Tag를 가지며 Tag도 여러 명의 User에게 속할 수 있다.
+4. User는 여러 개의 Tag를 갖는다.
 5. 하나의 Essay는 여러 개의 Tag를 가질 수 있다.
-6. 하나의 Inspiration은 여러 명의 User에게 속하고 User는 하나의 Inspiration을 갖는다.
-
-## Database Schema
-![diary_schema drawio](https://user-images.githubusercontent.com/66699849/160286287-7ccf280a-ffcf-4b20-b650-f54dcb7ee784.png)
-
-<details>
-<summary>📜테이블 생성과 외래키 제약조건 sql문</summary>
-
-```sql
--- 1. users
-CREATE TABLE `users` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `refresh_token` varchar(255) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `name` varchar(45) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `gender` int DEFAULT '0',
-  `birthday` datetime DEFAULT CURRENT_TIMESTAMP,
-  `region` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `refresh_token_UNIQUE` (`refresh_token`),
-  UNIQUE KEY `email_UNIQUE` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- 2. essays
-CREATE TABLE `essays` (
-    `id` INT NOT NULL AUTO_INCREMENT,
-    `content` VARCHAR(255) NOT NULL,
-    `user_id` INT NOT NULL,
-    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    `is_deleted` TINYINT NOT NULL DEFAULT '0',
-    PRIMARY KEY (`id`),
-    UNIQUE KEY `user_id_UNIQUE` (`user_id`),
-    UNIQUE KEY `id_UNIQUE` (`id`),
-    CONSTRAINT `fk_users_essays` FOREIGN KEY (`user_id`)
-        REFERENCES `users` (`id`)
-        ON DELETE CASCADE ON UPDATE CASCADE
-)  ENGINE=INNODB DEFAULT CHARSET=UTF8MB4 COLLATE = UTF8MB4_0900_AI_CI;
-
--- 3. records
-CREATE TABLE `records` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `day_since_created` int NOT NULL DEFAULT '0',
-  `user_id` int NOT NULL,
-  `essay_total` int NOT NULL DEFAULT '0',
-  `current_streaks` int NOT NULL DEFAULT '0',
-  `longest_streaks` int NOT NULL DEFAULT '0',
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `id_UNIQUE` (`id`),
-  UNIQUE KEY `user_id_UNIQUE` (`user_id`),
-  CONSTRAINT `fk_users_records` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- 4. tags
-CREATE TABLE `tags` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `tag_name` varchar(45) DEFAULT NULL,
-  `user_id` int NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `user_id_UNIQUE` (`user_id`),
-  CONSTRAINT `fk_users_tags` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- 5. images
-CREATE TABLE `images` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `image_url` varchar(64) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- 6. inspirations
-CREATE TABLE `inspirations` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `word` varchar(45) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- 7. user_image
-CREATE TABLE `user_image` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `user_id` int NOT NULL,
-  `image_id` int NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `user_id_UNIQUE` (`user_id`),
-  UNIQUE KEY `image_id_UNIQUE` (`image_id`),
-  CONSTRAINT `fk_images_user_image` FOREIGN KEY (`image_id`) REFERENCES `images` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_users_user_image` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- 8. user_inspiration
-CREATE TABLE `user_inspiration` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `user_id` int NOT NULL,
-  `inspiration_id` int NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `user_inspiration_UNIQUE` (`user_id`),
-  UNIQUE KEY `inspiration_id_UNIQUE` (`inspiration_id`),
-  CONSTRAINT `fk_inpirations_user_inspiration` FOREIGN KEY (`inspiration_id`) REFERENCES `inspirations` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_users_user_inspiration` FOREIGN KEY (`inspiration_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-```
-</details>
+6. Inspiration은 매일 날짜에 따라 변경되면 서비스가 사용자에게 제공하는 글감이다.
