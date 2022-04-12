@@ -1,1 +1,1 @@
-로고가 만들어지며 위키의 푸터에 `로고`를 추가하고 클릭 시 서비스로 바로 이동하거나, README의 링크를 붙여서 서비스 소개에 쉽게 접근하도록 유도하면 좋겠음!
+[🔗syphoon-note 이용하러 가기📝!](http://dev-diary-bucket.s3-website.ap-northeast-2.amazonaws.com/)
