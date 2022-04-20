@@ -5,9 +5,9 @@
 * [데이터베이스 스키마](https://github.com/codestates/10bun-diary/wiki/Database-Schema)
 * [시스템 아키텍처](https://github.com/codestates/im36project06/wiki/System-Architecture)
 * [REST_API 명세서](https://github.com/codestates/im36project06/wiki/API-Document)
-* [와이어프레임](https://github.com/codestates/im36project06/wiki/Wireframe)
-* [프로토타입](https://github.com/codestates/im36project06/wiki/Prototype-(UI-Design))
+* [프로토타입(UI Design)](https://github.com/codestates/im36project06/wiki/Prototype-(UI-Design))
 * [사용자 플로우 차트](https://github.com/codestates/10bun-diary/wiki/Flow-Chart)
+* [와이어프레임](https://github.com/codestates/im36project06/wiki/Wireframe)
 
 ### 👬 팀
 * [팀 소개](https://github.com/codestates/im36project06/wiki/Team-Introduction)
