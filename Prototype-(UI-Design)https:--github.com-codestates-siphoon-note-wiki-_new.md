@@ -26,7 +26,7 @@
 # 노트 입력창
 ![9 타이머 시작](https://user-images.githubusercontent.com/86139013/164178151-3ff6cbc6-121b-4b09-b5e8-375a5ca01ffa.gif)
 
-# 타이머(노트 자동저장)
+# 타이머 기능(노트 자동저장)
 ![11 글 자동 저장](https://user-images.githubusercontent.com/86139013/164178215-da1e8f38-d36c-450a-9026-3bcd3fa215ac.gif)
 
 # 타이머 안내 말풍선
@@ -48,8 +48,13 @@
 # 태그 관리
 ![19 태그](https://user-images.githubusercontent.com/86139013/164178607-2fc6f13f-8c32-427b-b8d4-0ace0189517e.gif)
 
-# 회원용 드롭다운 메뉴
+# 회원 관리 페이지
+## 회원용 드롭다운
 ![랜딩(로그인)](https://user-images.githubusercontent.com/86139013/164175027-4186619b-2ce0-4530-a69e-509a1f387d00.gif)
+## 로그인
+![로그인](https://user-images.githubusercontent.com/86139013/164181551-537ae7ed-2138-465a-a45a-e9539a4f5643.gif)
+## 회원가입
+![회원가입](https://user-images.githubusercontent.com/86139013/164181565-f6d96a88-fa5e-45a3-bd03-4d87475a9d4e.gif)
 
 # 에러페이지
 ![22 쿠키](https://user-images.githubusercontent.com/86139013/164178767-c2f70085-82e6-45ac-ba08-5c011a92d18c.gif)
